@@ -1,4 +1,5 @@
 """This file will just show how to write tests for the template classes."""
+
 import numpy as np
 import pytest
 from sklearn.datasets import load_iris
@@ -7,7 +8,7 @@ from sklearn.utils._testing import assert_allclose, assert_array_equal
 from skltemplate import TemplateClassifier, TemplateEstimator, TemplateTransformer
 
 # Authors: scikit-learn-contrib developers
-# License: BSD 3 clause
+# SPDX-License-Identifier: BSD-3-Clause
 
 
 @pytest.fixture
@@ -42,6 +43,16 @@ def test_template_transformer(data):
 
     X_trans = trans.fit_transform(X)
     assert_allclose(X_trans, np.sqrt(X))
+
+
+def test_template_transformer_set_output():
+    """Check that `TemplateTransformer` keeps the feature names with `set_output`."""
+    pd = pytest.importorskip("pandas")
+    X = pd.DataFrame({"a": [1.0, 4.0], "b": [9.0, 16.0]})
+    trans = TemplateTransformer().set_output(transform="pandas")
+
+    X_trans = trans.fit_transform(X)
+    pd.testing.assert_frame_equal(X_trans, np.sqrt(X))
 
 
 def test_template_classifier(data):

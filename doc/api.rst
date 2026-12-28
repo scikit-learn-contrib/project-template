@@ -41,7 +41,7 @@ Utilities
 
 .. autosummary::
    :toctree: generated/
-   :template: functions.rst
+   :template: function.rst
 
      utils.discovery.all_estimators
      utils.discovery.all_displays
