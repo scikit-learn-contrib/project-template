@@ -5,6 +5,7 @@ Plotting Template Estimator
 
 An example plot of :class:`skltemplate.TemplateEstimator`
 """
+
 import numpy as np
 from matplotlib import pyplot as plt
 

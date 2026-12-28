@@ -53,14 +53,13 @@ skltemplate = { path=".", editable=true }
 
 [tool.pixi.feature.lint.dependencies]
 # The version below should be aligned with the one of `.pre-commit-config.yaml`
-black = "23.3.0"
-pre-commit = "3.7.1"
-ruff = "0.4.2"
+pre-commit = "*"
+ruff = "==0.17.8"
 
 [tool.pixi.feature.lint.tasks]
-black = { cmd = "black --check --diff skltemplate && black --check --diff examples" }
-ruff = { cmd = "ruff check --output-format=full skltemplate && ruff check --output-format=full examples" }
-lint = { depends-on = ["black", "ruff"]}
+format = { cmd = "ruff format --check --diff skltemplate examples" }
+ruff = { cmd = "ruff check --output-format=full skltemplate examples" }
+lint = { depends-on = ["format", "ruff"] }
 
 [tool.pixi.feature.test.dependencies]
 pandas = "*"
@@ -90,23 +89,8 @@ lint = ["lint"]
 test = ["test"]
 dev = ["doc", "lint", "test"]
 
-[tool.black]
-line-length = 88
-target_version = ['py38', 'py39', 'py310']
-preview = true
-exclude = '''
-/(
-    \.eggs         # exclude a few common directories in the
-  | \.git          # root of the project
-  | \.vscode
-)/
-'''
-force-exclude = "skltemplate/_version.py"
-
 [tool.ruff]
-# max line length for black
 line-length = 88
-target-version = "py38"
 exclude=[
     ".git",
     "__pycache__",
@@ -118,11 +102,9 @@ exclude=[
 ]
 
 [tool.ruff.lint]
-# all rules can be found here: https://beta.ruff.rs/docs/rules/
+# all rules can be found here: https://docs.astral.sh/ruff/rules/
 select = ["E", "F", "W", "I"]
 ignore=[
-    # space before : (needed for how black formats slicing)
-    "E203",
     # do not assign a lambda expression, use a def
     "E731",
     # do not use variables named 'l', 'O', or 'I'
