@@ -17,8 +17,8 @@ jobs:
         environment: [test, test-min-dependencies]
     runs-on: ${{ matrix.os }}
     steps:
-      - uses: actions/checkout@v7.0.1
-      - uses: prefix-dev/setup-pixi@v0.11.4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: prefix-dev/setup-pixi@d1af373bdf6d2a003fc7eb787cdc422fc85ab0aa # v0.11.4
         with:
           pixi-version: v0.84.2
           environments: ${{ matrix.environment }}
@@ -28,7 +28,7 @@ jobs:
         run: pixi run -e ${{ matrix.environment }} test
 
       - name: Upload coverage reports to Codecov
-        uses: codecov/codecov-action@v7.2.0
+        uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: scikit-learn-contrib/project-template
