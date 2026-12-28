@@ -83,10 +83,18 @@ sphinx-prompt = "*"
 build-doc = { cmd = "make html", cwd = "doc" }
 clean-doc = { cmd = "rm -rf _build", cwd = "doc" }
 
+# The oldest versions supported according to SPEC 0. Update them together with
+# `requires-python` and `dependencies` in the `[project]` section.
+[tool.pixi.feature.min-dependencies.dependencies]
+python = "3.13.*"
+numpy = "2.3.*"
+scikit-learn = "1.7.*"
+
 [tool.pixi.environments]
 doc = ["doc"]
 lint = ["lint"]
 test = ["test"]
+test-min-dependencies = ["test", "min-dependencies"]
 dev = ["doc", "lint", "test"]
 
 [tool.ruff]
