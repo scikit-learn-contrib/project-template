@@ -15,7 +15,12 @@ from sklearn.base import (
 )
 from sklearn.metrics import euclidean_distances
 from sklearn.utils.multiclass import check_classification_targets
-from sklearn.utils.validation import check_is_fitted, validate_data
+from sklearn.utils.validation import check_is_fitted
+
+# `sklearn_compat` provides the scikit-learn developer tools with the same behaviour
+# across scikit-learn versions. See the "Supporting several scikit-learn versions"
+# section of the user guide to know when you need it and how to remove it.
+from sklearn_compat.utils.validation import validate_data
 
 
 class TemplateEstimator(BaseEstimator):
