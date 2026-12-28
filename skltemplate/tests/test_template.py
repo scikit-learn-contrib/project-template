@@ -7,7 +7,7 @@ from sklearn.utils._testing import assert_allclose, assert_array_equal
 from skltemplate import TemplateClassifier, TemplateEstimator, TemplateTransformer
 
 # Authors: scikit-learn-contrib developers
-# License: BSD 3 clause
+# SPDX-License-Identifier: BSD-3-Clause
 
 
 @pytest.fixture

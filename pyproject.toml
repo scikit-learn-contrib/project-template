@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=64", "setuptools_scm[toml]>=8"]
+requires = ["setuptools>=77", "setuptools_scm[toml]>=8"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -11,17 +11,19 @@ authors = [
 ]
 description = "A template for scikit-learn compatible packages."
 readme = "README.md"
-requires-python = ">=3.9"
+license = "BSD-3-Clause"
+license-files = ["LICENSE"]
+# The minimum versions follow SPEC 0: https://scientific-python.org/specs/spec-0000/
+requires-python = ">=3.13"
 dependencies = [
-  "scikit-learn>=1.4.2",
+  "numpy>=2.3",
+  "scikit-learn>=1.7",
 ]
 classifiers = [
     "Programming Language :: Python :: 3",
-    "Programming Language :: Python :: 3.9",
-    "Programming Language :: Python :: 3.10",
-    "Programming Language :: Python :: 3.11",
-    "Programming Language :: Python :: 3.12",
-    "License :: OSI Approved :: BSD License",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
     "Operating System :: POSIX",
     "Operating System :: Unix",
     "Operating System :: MacOS",
@@ -35,13 +37,14 @@ Issues = "https://github.com/scikit-learn-contrib/project-template/issues"
 [tool.setuptools_scm]
 version_file = "skltemplate/_version.py"
 
-[tool.pixi.project]
+[tool.pixi.workspace]
 channels = ["conda-forge"]
 platforms = ["win-64", "linux-64", "osx-64", "osx-arm64"]
 
 [tool.pixi.dependencies]
-python = ">=3.9"
-scikit-learn = ">=1.4.2"
+python = ">=3.13"
+numpy = ">=2.3"
+scikit-learn = ">=1.7"
 
 [tool.pixi.pypi-dependencies]
 skltemplate = { path=".", editable=true }
@@ -55,7 +58,7 @@ ruff = "0.4.2"
 [tool.pixi.feature.lint.tasks]
 black = { cmd = "black --check --diff skltemplate && black --check --diff examples" }
 ruff = { cmd = "ruff check --output-format=full skltemplate && ruff check --output-format=full examples" }
-lint = { depends_on = ["black", "ruff"]}
+lint = { depends-on = ["black", "ruff"]}
 
 [tool.pixi.feature.test.dependencies]
 pytest = "*"

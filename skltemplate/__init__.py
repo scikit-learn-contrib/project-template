@@ -1,5 +1,5 @@
 # Authors: scikit-learn-contrib developers
-# License: BSD 3 clause
+# SPDX-License-Identifier: BSD-3-Clause
 
 from ._template import TemplateClassifier, TemplateEstimator, TemplateTransformer
 from ._version import __version__

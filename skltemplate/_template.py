@@ -3,7 +3,7 @@ This is a module to be used as a reference for building other modules
 """
 
 # Authors: scikit-learn-contrib developers
-# License: BSD 3 clause
+# SPDX-License-Identifier: BSD-3-Clause
 
 import numpy as np
 from sklearn.base import BaseEstimator, ClassifierMixin, TransformerMixin, _fit_context

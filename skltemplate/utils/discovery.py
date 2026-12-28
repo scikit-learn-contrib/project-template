@@ -5,7 +5,7 @@ objects (i.e. estimators, displays, functions) from the `skltemplate` package.
 
 # Adapted from scikit-learn
 # Authors: scikit-learn-contrib developers
-# License: BSD 3 clause
+# SPDX-License-Identifier: BSD-3-Clause
 
 import inspect
 import pkgutil
