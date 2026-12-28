@@ -3,7 +3,7 @@
 Plotting Template Classifier
 ============================
 
-An example plot of :class:`skltemplate.template.TemplateClassifier`
+An example plot of :class:`skltemplate.TemplateClassifier`
 """
 
 # %%

@@ -61,6 +61,7 @@ ruff = { cmd = "ruff check --output-format=full skltemplate && ruff check --outp
 lint = { depends-on = ["black", "ruff"]}
 
 [tool.pixi.feature.test.dependencies]
+pandas = "*"
 pytest = "*"
 pytest-cov = "*"
 

@@ -44,6 +44,16 @@ def test_template_transformer(data):
     assert_allclose(X_trans, np.sqrt(X))
 
 
+def test_template_transformer_set_output():
+    """Check that `TemplateTransformer` keeps the feature names with `set_output`."""
+    pd = pytest.importorskip("pandas")
+    X = pd.DataFrame({"a": [1.0, 4.0], "b": [9.0, 16.0]})
+    trans = TemplateTransformer().set_output(transform="pandas")
+
+    X_trans = trans.fit_transform(X)
+    pd.testing.assert_frame_equal(X_trans, np.sqrt(X))
+
+
 def test_template_classifier(data):
     """Check the internals and behaviour of `TemplateClassifier`."""
     X, y = data

@@ -6,10 +6,16 @@ This is a module to be used as a reference for building other modules
 # SPDX-License-Identifier: BSD-3-Clause
 
 import numpy as np
-from sklearn.base import BaseEstimator, ClassifierMixin, TransformerMixin, _fit_context
+from sklearn.base import (
+    BaseEstimator,
+    ClassifierMixin,
+    OneToOneFeatureMixin,
+    TransformerMixin,
+    _fit_context,
+)
 from sklearn.metrics import euclidean_distances
 from sklearn.utils.multiclass import check_classification_targets
-from sklearn.utils.validation import check_is_fitted
+from sklearn.utils.validation import check_is_fitted, validate_data
 
 
 class TemplateEstimator(BaseEstimator):
@@ -73,12 +79,11 @@ class TemplateEstimator(BaseEstimator):
         self : object
             Returns self.
         """
-        # `_validate_data` is defined in the `BaseEstimator` class.
-        # It allows to:
+        # `validate_data` allows to:
         # - run different checks on the input data;
         # - define some attributes associated to the input data: `n_features_in_` and
         #   `feature_names_in_`.
-        X, y = self._validate_data(X, y, accept_sparse=True)
+        X, y = validate_data(self, X, y, accept_sparse=True)
         self.is_fitted_ = True
         # `fit` should always return `self`
         return self
@@ -100,8 +105,16 @@ class TemplateEstimator(BaseEstimator):
         check_is_fitted(self)
         # We need to set reset=False because we don't want to overwrite `n_features_in_`
         # `feature_names_in_` but only check that the shape is consistent.
-        X = self._validate_data(X, accept_sparse=True, reset=False)
+        X = validate_data(self, X, accept_sparse=True, reset=False)
         return np.ones(X.shape[0], dtype=np.int64)
+
+    def __sklearn_tags__(self):
+        # The tags describe what the estimator supports. The common tests use them to
+        # select the checks to run and to verify that the claims are correct:
+        # https://scikit-learn.org/stable/developers/develop.html#estimator-tags
+        tags = super().__sklearn_tags__()
+        tags.input_tags.sparse = True
+        return tags
 
 
 # Note that the mixin class should always be on the left of `BaseEstimator` to ensure
@@ -177,12 +190,11 @@ class TemplateClassifier(ClassifierMixin, BaseEstimator):
         self : object
             Returns self.
         """
-        # `_validate_data` is defined in the `BaseEstimator` class.
-        # It allows to:
+        # `validate_data` allows to:
         # - run different checks on the input data;
         # - define some attributes associated to the input data: `n_features_in_` and
         #   `feature_names_in_`.
-        X, y = self._validate_data(X, y)
+        X, y = validate_data(self, X, y)
         # We need to make sure that we have a classification task
         check_classification_targets(y)
 
@@ -216,7 +228,7 @@ class TemplateClassifier(ClassifierMixin, BaseEstimator):
         # Input validation
         # We need to set reset=False because we don't want to overwrite `n_features_in_`
         # `feature_names_in_` but only check that the shape is consistent.
-        X = self._validate_data(X, reset=False)
+        X = validate_data(self, X, reset=False)
 
         closest = np.argmin(euclidean_distances(X, self.X_), axis=1)
         return self.y_[closest]
@@ -224,7 +236,9 @@ class TemplateClassifier(ClassifierMixin, BaseEstimator):
 
 # Note that the mixin class should always be on the left of `BaseEstimator` to ensure
 # the MRO works as expected.
-class TemplateTransformer(TransformerMixin, BaseEstimator):
+# `OneToOneFeatureMixin` defines `get_feature_names_out` for transformers having one
+# output feature per input feature. It also makes the `set_output` API available.
+class TemplateTransformer(OneToOneFeatureMixin, TransformerMixin, BaseEstimator):
     """An example transformer that returns the element-wise square root.
 
     For more information regarding how to build your own transformer, read more
@@ -272,7 +286,7 @@ class TemplateTransformer(TransformerMixin, BaseEstimator):
         self : object
             Returns self.
         """
-        X = self._validate_data(X, accept_sparse=True)
+        X = validate_data(self, X, accept_sparse=True)
 
         # Return the transformer
         return self
@@ -297,12 +311,13 @@ class TemplateTransformer(TransformerMixin, BaseEstimator):
         # Input validation
         # We need to set reset=False because we don't want to overwrite `n_features_in_`
         # `feature_names_in_` but only check that the shape is consistent.
-        X = self._validate_data(X, accept_sparse=True, reset=False)
+        X = validate_data(self, X, accept_sparse=True, reset=False)
         return np.sqrt(X)
 
-    def _more_tags(self):
-        # This is a quick example to show the tags API:\
-        # https://scikit-learn.org/dev/developers/develop.html#estimator-tags
-        # Here, our transformer does not do any operation in `fit` and only validate
-        # the parameters. Thus, it is stateless.
-        return {"stateless": True}
+    def __sklearn_tags__(self):
+        tags = super().__sklearn_tags__()
+        tags.input_tags.sparse = True
+        # This transformer does not learn anything in `fit`: it only validates the
+        # parameters and the data. Thus, it can be used without being fitted.
+        tags.requires_fit = False
+        return tags
