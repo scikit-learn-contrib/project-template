@@ -171,8 +171,8 @@ function which should output the class inferred by the classifier.
     ...     def predict(self, X):
     ...         check_is_fitted(self)
     ...         X = validate_data(self, X, reset=False)
-    ...         return np.random.randint(0, self.classes_.size,
-    ...                                  size=X.shape[0])
+    ...         indices = np.random.randint(0, self.classes_.size, size=X.shape[0])
+    ...         return self.classes_[indices]
     ...     def predict_proba(self, X):
     ...         check_is_fitted(self)
     ...         X = validate_data(self, X, reset=False)
