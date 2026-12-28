@@ -13,7 +13,7 @@ Project template for `scikit-learn` extension
 
 **Useful links**:
 `Source Repository <https://github.com/scikit-learn-contrib/project-template>`__ |
-`Issues & Ideas <https://github.com/scikit-learn-contrib/project-templatek/issues>`__ |
+`Issues & Ideas <https://github.com/scikit-learn-contrib/project-template/issues>`__ |
 
 This is the documentation for the `project-template` to help at extending
 `scikit-learn`. It provides some information on how to build your own custom

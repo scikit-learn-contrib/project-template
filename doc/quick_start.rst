@@ -20,14 +20,13 @@ To create your package, you need to clone the ``project-template`` repository:
   git clone https://github.com/scikit-learn-contrib/project-template.git
 
 Before to reinitialize your git repository, you need to make the following
-changes. Replace all occurrences of ``skltemplate``, ``sklearn-template``, or
+changes. Replace all occurrences of ``skltemplate`` or
 ``project-template`` with the name of you own project. You can find all the
 occurrences using the following command:
 
 .. prompt:: bash $
 
   git grep skltemplate
-  git grep sklearn-template
   git grep project-template
 
 To remove the history of the template package, you need to remove the `.git`
@@ -85,7 +84,7 @@ In any case, developers should endeavor to adhere to scikit-learn's
 Managing your local and continuous integration environment
 ----------------------------------------------------------
 
-Here, we set up for you an repository that uses `pixi`. The `pixi.toml` file defines
+Here, we set up for you an repository that uses `pixi`. The `pyproject.toml` file defines
 the packages and tasks to be run that we will present below. You can refer to the
 following documentation link to install `pixi`: https://pixi.sh/latest/#installation
 
@@ -126,7 +125,12 @@ To run the tests locally, you can use the following command:
 
   pixi run test
 
-It will use `pytest` under the hood to run the package tests.
+It will use `pytest` under the hood to run the package tests and the examples of the
+user guide. To run them with the oldest supported versions of the dependencies, use:
+
+.. prompt:: bash $
+
+  pixi run -e test-min-dependencies test
 
 In addition, you have a linter task to check the code consistency in terms of style:
 
@@ -165,8 +169,9 @@ The project template already contains configuration files of the continuous
 integration system. It leverage the above pixi commands and run on GitHub Actions.
 In short, it will:
 
-* run the tests on the different platforms (Linux, MacOS, Windows) and upload the
-  coverage report to codecov.io;
+* run the tests on the different platforms (Linux, MacOS, Windows), with the oldest and
+  the latest supported versions of the dependencies, and upload the coverage report to
+  codecov.io;
 * check the code style (linter);
 * build the documentation and deploy it automatically on GitHub Pages.
 
