@@ -1,6 +1,12 @@
-﻿skltemplate.utils.discovery.all\_displays
-=========================================
+﻿all_displays
+============================================================
 
 .. currentmodule:: skltemplate.utils.discovery
 
 .. autofunction:: all_displays
+
+.. include:: skltemplate.utils.discovery.all_displays.examples
+
+.. raw:: html
+
+    <div style='clear:both'></div>

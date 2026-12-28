@@ -1,6 +1,12 @@
-﻿skltemplate.utils.discovery.all\_estimators
-===========================================
+﻿all_estimators
+==============================================================
 
 .. currentmodule:: skltemplate.utils.discovery
 
 .. autofunction:: all_estimators
+
+.. include:: skltemplate.utils.discovery.all_estimators.examples
+
+.. raw:: html
+
+    <div style='clear:both'></div>

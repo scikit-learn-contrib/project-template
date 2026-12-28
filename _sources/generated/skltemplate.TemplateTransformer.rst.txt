@@ -20,6 +20,9 @@
         ~TemplateTransformer.fit_transform
       
       
+        ~TemplateTransformer.get_feature_names_out
+      
+      
         ~TemplateTransformer.get_metadata_routing
       
       

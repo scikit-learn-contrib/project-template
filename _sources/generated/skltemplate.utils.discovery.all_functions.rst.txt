@@ -1,6 +1,12 @@
-﻿skltemplate.utils.discovery.all\_functions
-==========================================
+﻿all_functions
+=============================================================
 
 .. currentmodule:: skltemplate.utils.discovery
 
 .. autofunction:: all_functions
+
+.. include:: skltemplate.utils.discovery.all_functions.examples
+
+.. raw:: html
+
+    <div style='clear:both'></div>

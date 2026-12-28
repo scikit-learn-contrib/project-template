@@ -22,7 +22,7 @@
 Plotting Template Classifier
 ============================
 
-An example plot of :class:`skltemplate.template.TemplateClassifier`
+An example plot of :class:`skltemplate.TemplateClassifier`
 
 .. GENERATED FROM PYTHON SOURCE LINES 10-11
 
@@ -103,14 +103,14 @@ Use scikit-learn to display the decision boundary
  .. code-block:: none
 
 
-    [Text(0.5, 23.52222222222222, 'Feature 1'), Text(30.972222222222214, 0.5, 'Feature 2'), Text(0.5, 1.0, 'Template Classifier Decision Boundary')]
+    [Text(0.5, 23.633333333333333, 'Feature 1'), Text(30.722222222222214, 0.5, 'Feature 2'), Text(0.5, 1.0, 'Template Classifier Decision Boundary')]
 
 
 
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.140 seconds)
+   **Total running time of the script:** (0 minutes 0.047 seconds)
 
 
 .. _sphx_glr_download_auto_examples_plot_classifier.py:
@@ -126,6 +126,10 @@ Use scikit-learn to display the decision boundary
     .. container:: sphx-glr-download sphx-glr-download-python
 
       :download:`Download Python source code: plot_classifier.py <plot_classifier.py>`
+
+    .. container:: sphx-glr-download sphx-glr-download-zip
+
+      :download:`Download zipped: plot_classifier.zip <plot_classifier.zip>`
 
 
 .. only:: html
